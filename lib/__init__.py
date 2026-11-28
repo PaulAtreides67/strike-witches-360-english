@@ -1,0 +1,1 @@
+"""release.lib: bundled dependencies for the Strike Witches English patch release."""
