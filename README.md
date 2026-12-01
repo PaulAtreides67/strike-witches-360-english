@@ -7,43 +7,57 @@ A full English translation of the Japanese Xbox 360 game *Strike Witches: Hakugi
 - Menus, options, the base room, results screens and the in-game story controls
 - English menu and results graphics
 
-This repository contains **no game files**. It contains xdelta patches and a few short Python scripts. You apply
-them to your own copy of the game and its title update. Every file is checked by SHA-1 before and after patching.
+This repository contains **no game files**. You apply the patch to your own copy of the game and its title update.
+Every file is checked before and after patching.
 
 Tested on real hardware (RGH console, Aurora).
 
-## What you need
+## Installation
 
-- The game files from your own Japanese disc (the folder that contains `default.xex` and `media\`)
-- Title update 81 for the game: `TU_11KC1UJ_0000004000000.0000000000081`
-- [Python 3](https://www.python.org/downloads/) (3.8 or newer) with the `pycryptodome` package
-  (`pip install pycryptodome`). Reading the title update needs AES.
-- [xdelta3](https://github.com/jmacd/xdelta-gpl/releases). Put `xdelta3.exe` next to `apply.py`, put it on your
-  PATH, or pass `--xdelta <path>`.
+### What you need
 
-## How to patch
+- An RGH/JTAG Xbox 360.
+- The game files from your own Japanese disc (the folder that contains `default.xex` and `media`).
+- Title update 81 for the game: `TU_11KC1UJ_0000004000000.0000000000081` (copy it from your console or your backup).
+- A Windows PC with **Python 3** ([python.org](https://www.python.org/downloads/)). When you install it, tick
+  **"Add python.exe to PATH"**.
+- **xdelta3** for Windows ([download](https://github.com/jmacd/xdelta-gpl/releases)).
 
-1. Download this repository (Code → Download ZIP) and unzip it.
-2. Make a copy of your game folder. The patcher changes files in place. It also saves the originals in
-   `<game folder>_backup`.
-3. Run:
+### Steps
+
+1. **One time only:** open Command Prompt and type `pip install pycryptodome`, then press Enter.
+2. Download `strike-witches-360-english-1.0.zip` from the [Releases](../../releases) page and unzip it.
+3. Put the xdelta3 program in that unzipped folder and rename it to **`xdelta3.exe`**.
+4. Copy the game folder from your console to your PC.
+5. Open Command Prompt in the unzipped folder (type `cmd` in the File Explorer address bar and press Enter).
+   Type `python apply.py ` (with a space at the end), drag the **game folder** into the window, add a space, drag the
+   **title update file** into the window, and press Enter. It looks like this:
 
    ```
    python apply.py "D:\Games\Strike Witches" "D:\TU\TU_11KC1UJ_0000004000000.0000000000081"
    ```
 
-4. Copy the patched game folder to your console.
-5. **Disable the title update in Aurora** (or remove it from the console) for this game. The update is now built into
-   `default.xex`, so the game has to run without the separate update.
+6. Wait for `Successfully patched ... files`.
+7. Copy the patched game folder to your console.
+8. In Aurora, **turn off the title update** for this game. It is now built into the game.
+
+### If something goes wrong
+
+- If a file isn't the version the patch expects, the patcher stops and tells you which file.
+- **To undo:** the originals are saved in a folder next to your game folder called `<game folder>_backup`.
+
+## Technical details
 
 ### Why a TU step?
 
 The English menu text lives in `default.xex`, which the title update replaces. `bake_tu.py` builds the updated
 `default.xex` from your disc file and your title update. The English xdelta is then applied on top of that, so the
 patch never has to carry the game's code. You can read `bake_tu.py` and `lib\` before you run them. They need only
-the Python standard library plus `pycryptodome`.
+the Python standard library plus `pycryptodome` (reading the title update needs AES).
 
-## Files
+`apply.py` also accepts `--xdelta <path>` if xdelta3 is somewhere else (it also looks on your PATH).
+
+### Files
 
 | File | What it does |
 |---|---|
